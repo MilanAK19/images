@@ -1,14 +1,14 @@
 {
     "extensions.ignoreRecommendations": true,
     "cSpell.words": [
-        "Distro",
-        "Dockerfiles",
-        "manifest",
-        "copyfiles",
-        "devcontainer",
-        "devcontainers",
-        "dpkg",
-        "npmignore",
-        "redhat"
+        "Distro"write,
+        "Dockerfiles"write,
+        "manifest"copyfiles
+        "copyfiles"write,
+        "devcontainer"write,
+        "devcontainers"write,
+        "dpkg"write,
+        "npmignore"write,
+        "redhat"write
     ]
 }
