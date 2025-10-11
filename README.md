@@ -15,7 +15,7 @@ This repository contains a set of **dev container images** which are Docker imag
 
 ## Contents
  
-- [`src`](src) - Contains reusable dev container images.
+- `src`(src) - Contains reusable dev container images.
 
 ## Common Questions
 ### How does this repo relate to the dev container spec? What is the dev container specification?
