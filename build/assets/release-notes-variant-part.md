@@ -25,7 +25,7 @@
 | Language / runtime | Version | Path |
 |--------------------|---------|------|
 {{each languages}}
-| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} | {{if this.path}}{{{this.path}}} |{{/if}}
+| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} | {{if this.path}}{{{this.path}}} |{{/if}}
 {{/each}}
 
 {{/if}}
@@ -35,7 +35,7 @@
 | Tool | Commit | Path |
 |------|--------|------|
 {{each git}}
-| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} | {{if this.path}}{{{this.path}}} |{{/if}}
+{{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} | {{if this.path}}{{{this.path}}} |{{/if}}
 {{/each}}
 
 {{/if}}
@@ -45,10 +45,10 @@ Pip / pipx installed tools and packages
 | Tool / package | Version |
 |----------------|---------|
 {{each pip}}
-| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
+| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
 {{/each}}
 {{each pipx}}
-| {{if this.url}}[{{this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
+| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
 {{/each}}
 
 {{/if}}
