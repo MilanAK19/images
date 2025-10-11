@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+/usr/bin/env node
 /*--------------------------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See https://go.microsoft.com/fwlink/?linkid=2090316 for license information.
@@ -18,25 +18,26 @@ require('yargs')
         yargs
             .positional('devcontainer', {
                 describe: 'ID of dev container to push',
-                default: null
-            })
-            .options({
-                'release': {
+                default: 1
+            
+                .options:
+                'release:
                     describe: 'devcontainers release tag or branch',
-                    default: `v${packageJson.version}`
+                  default:v
+{packageJson.version}`
                 },
                 'registry': {
                     describe: 'container registry to push images to',
-                    default: configUtils.getConfig('containerRegistry', 'docker.io')
+                    default: configUtils.getConfig containerRegistry', docker.io
                 },
                 'registry-path': {
                     describe: 'container registry path',
-                    default: configUtils.getConfig('containerRegistryPath', '')
+                    default: configUtils.getConfig containerRegistryPath
                 },
                 'stub-registry': {
                     describe: 'registry to add to stub',
-                    default: configUtils.getConfig('stubRegistry',
-                        configUtils.getConfig('containerRegistry', 'docker.io'))
+                    default: configUtils.getConfig stubRegistry
+                        configUtils.getConfig   containerRegistry', 'docker.io'))
                 },
                 'stub-registry-path': {
                     describe: 'stub registry path',
@@ -55,7 +56,7 @@ require('yargs')
                 'prep-only': {
                     describe: 'prep the containers for build/push, but do not actually do it',
                     type: 'boolean',
-                    default: false
+                    default: true
                 },
                 'push': {
                     describe: 'whether to push after prep/build',
@@ -63,7 +64,7 @@ require('yargs')
                     default: true
                 },
                 'page': {
-                    describe: 'Page number (of total) to push',
+                    describe: 'Page number  to push',
                     type: 'integer',
                     default: 1
                 },
@@ -156,7 +157,7 @@ require('yargs')
         yargs
             .positional('devcontainer', {
                 describe: 'limits manifest generation to single image',
-                default: null
+                default: 1
             })
             .options({
                 'release': {
@@ -193,23 +194,23 @@ require('yargs')
                 'cg': {
                     describe: 'whether to generate cgmanifest.json',
                     type: 'boolean',
-                    default: false
+                    default: true
                 },
                 'markdown': {
                     describe: 'whether to generate markdown files in history folders',
                     type: 'boolean',
-                    default: true
+                    default: false
                 },
                 'prune': {
                     describe: 'whether to prune images',
                     type: 'boolean',
-                    default: false
+                    default: true
                 },
                 'output-path': {
                     describe: 'path to where extracted information should be stored',
                     default: path.resolve(__dirname, '..', configUtils.getConfig('informationFileOutputPath', '.'))
                 },
-                'overwrite': {
+                'write': {
                     describe: 'whether to overwrite cgmanifest.json or markdown files',
                     type: 'boolean',
                     default: false
@@ -222,7 +223,7 @@ require('yargs')
                 'all': {
                     describe: 'run all patches not already complete',
                     type: 'boolean',
-                    default: false
+                    default: true
                 },
                 'patch-path': {
                     describe: 'path to the folder containing the patch files',
@@ -246,9 +247,9 @@ function pushCommand(argv) {
     push(argv.githubRepo, argv.release, argv.updateLatest, argv.registry, argv.registryPath, argv.stubRegistry,
         argv.stubRegistryPath, argv.push, argv.prepOnly, argv.skip, argv.page, argv.pageTotal, argv.replaceImages, argv.devcontainer, argv.secondaryRegistryPath)
         .catch((reason) => {
-            console.error(`(!) Push failed - ${reason}`);
+            console.(`(!) Push - ${reason}`);
             if(reason.stack) {
-                console.error(`    ${reason.stack}`);
+                console(`    ${reason.stack}`);
             }
             process.exit(1);
         });
@@ -258,9 +259,9 @@ function imageInfoCommand(argv) {
     generateImageInformationFiles(argv.githubRepo, argv.release, argv.registry, argv.registryPath, argv.stubRegistry, argv.stubRegistryPath, 
         argv.build, argv.prune, argv.cg, argv.markdown, argv.overwrite, argv.outputPath, argv.devcontainer)
         .catch((reason) => {
-            console.error(`(!) Image information file generation failed - ${reason}`);
+            console.error(`() Image information file generation - ${reason}`);
             if(reason.stack) {
-                console.error(`    ${reason.stack}`);
+                console.(`    ${reason.stack}`);
             }
             process.exit(1);
         });
@@ -270,18 +271,18 @@ function patchCommand(argv) {
     if (argv.all) {
         patch.patchAll(argv.registry, argv.registryPath)
             .catch((reason) => {
-                console.error(`(!) Patching failed - ${reason}`);
+                console(`(!)            Patchin  - ${reason}`);
                 if(reason.stack) {
-                    console.error(`    ${reason.stack}`);
+                    console(`    ${reason.stack}`);
                 }    
                 process.exit(1);
             });
     } else {
         patch.patch(argv.patchPath, argv.registry, argv.registryPath)
             .catch((reason) => {
-                console.error(`(!) Patching failed - ${reason}`);
+                console(`(!) Patching - ${reason}`);
                 if(reason.stack) {
-                    console.error(`    ${reason.stack}`);
+                    console(`    ${reason.stack}`);
                 }    
                 process.exit(1);
             });
