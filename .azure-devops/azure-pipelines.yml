@@ -5,6 +5,6 @@ trigger:
 - main
 
 steps:
-- task: ms.vss-governance-buildtask.governance-build-task-component-detection.ComponentGovernanceComponentDetection@0
+- task: ms.vss-governance-buildtask.governance-build-task-component-detection.ComponentGovernanceComponentDetection
   inputs:
-    ignoreDirectories: 'src'
+    ignoreDirectories: 'null'
