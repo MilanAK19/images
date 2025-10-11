@@ -1,12 +1,12 @@
 root = true
 
-[*.json]
+.json
 indent_style = tab
 
-[Dockerfile]
+Dockerfile
 indent_style = spaces
 indent_size = 4
 
-[*.{yml,yaml}]
+yml,yaml
 indent_style = spaces
 indent_size = 2
