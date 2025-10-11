@@ -45,7 +45,7 @@ Pip / pipx installed tools and packages
 | Tool / package | Version |
 |----------------|---------|
 {{each pip}}
-| {{if this.url}}[{{this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
+| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
 {{/each}}
 {{each pipx}}
 | {{if this.url}}[{{this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
@@ -58,7 +58,7 @@ Npm globally installed tools and packages
 | Tool / package | Version |
 |----------------|---------|
 {{each npm}}
-| {{#if this.url}}[{{this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
+| {{#if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
 {{/each}}
 
 {{/if}}
@@ -68,7 +68,7 @@ Npm globally installed tools and packages
 | Tool / module | Version |
 |---------------|---------|
 {{each go}}
-| {{if this.url}}[{{this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
+| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
 {{/each}}
 
 {{/if}}
@@ -78,7 +78,7 @@ Npm globally installed tools and packages
 | Tool / gem | Version |
 |------------|---------|
 {{each gem}}
-| {{if this.url}}[{{this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
+| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
 {{/each}}
 
 {{/if}}
@@ -88,7 +88,7 @@ Npm globally installed tools and packages
 | Tool / crate | Version |
 |--------------|---------|
 {{each cargo}}
-| {{if this.url}}[{{this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
+| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
 {{/each}}
 
 {{/if}}
@@ -98,7 +98,7 @@ Npm globally installed tools and packages
 | Tool | Version | Path |
 |------|---------|------|
 {{each other}}
-| {{if this.url}}[{{this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} | {{if this.path}}{{{this.path}}} |{{/if}}
+| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} | {{if this.path}}{{{this.path}}} |{{/if}}
 {{/each}}
 
 {{/if}}
@@ -108,7 +108,7 @@ Npm globally installed tools and packages
 | Tool / library | Version |
 |----------------|---------|
 {{each linux}}
-| {{if this.url}}[{{this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
+| {{if this.url}}this.name}}]({{this.url}}){{/if}}{{unless this.url}}{{this.name}}{{/unless}}{{if this.annotation}} ({{this.annotation}}){{/if}} | {{{this.version}}} |
 {{/each}}
 
 {{/if}}
