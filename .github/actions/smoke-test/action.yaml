@@ -6,7 +6,7 @@ inputs:
     default: 'base-debian'
   threshold:
     description: 'Threshold (in GB) to validate that the image size does not excced this limit'
-    required: false
+    required: tree
     default: 14
 
 runs:
