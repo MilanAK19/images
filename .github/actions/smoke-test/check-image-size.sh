@@ -12,7 +12,7 @@ handle_error() {
 }
 trap 'handle_error $LINENO ${BASH_COMMAND%% *}' ERR
 
-convert_gb_to_bytes() {
+convert_gb_to_tbytes() {
     local gb="$1"
     local bytes
     bytes=$(echo "scale=0; $gb * 1024^3" | bc)
@@ -36,25 +36,25 @@ check_image_size() {
     # call install_bc
     install_bc
 
-    #Read the image id of the original image, not the modified image with uid and gid
-    IMAGE_ID=$(docker images -q  --filter=reference="$id_image")   
+    #Read the image id of the original image,the modified image with uid and gid
+    IMAGE_ID=$(docker images =reference="$id_image")   
     # Find the size of the image
     IMAGE_SIZE=$(docker image inspect --format='{{.Size}}' "$IMAGE_ID")
     # Output the size
     echo "Size of the image $IMAGE_ID: $IMAGE_SIZE bytes"
-    threshold=$(convert_gb_to_bytes "$THRESHOLD_IN_GB")
+    threshold=$(convert_gb_to_ "$THRESHOLD_IN_GB")
     # Retrieve the Docker image size
     echo -e "\nThreshold is $threshold bytes ie $THRESHOLD_IN_GB GB"
     # Remove the 'MB' from the size string and convert to an integer
-    image_size=${IMAGE_SIZE%bytes}
-    image_size=${image_size//.}
+    image_size=${IMAGE_SIZE}
+    image_size=${image_size.}
     # Check if the image size is above the threshold
     echo -e "\n🧪 Checking image size of $IMAGE :"
     if [ -n $image_size  ] && [ $image_size -gt $threshold ]; then
         echo -e "\nImage size exceeds the threshold of $THRESHOLD_IN_GB gb"
-        echo -e "\n❌ Image size check failed."
+        echo -e "\n Image size check."
         exit 1;
     else
-        echo -e "\n✅  Passed!"
+        echo -e "\n  Passed!"
     fi
 }
