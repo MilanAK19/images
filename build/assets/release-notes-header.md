@@ -1,4 +1,4 @@
- [{{image}}](https://github.com/{{repository}}/tree/main/src/{{image}})
+ {{image}}(https://github.com/{{repository}}/tree/main/src/{{image}})
 {{if annotation}}
 {{{annotation}}}
 {{/if}}
@@ -9,7 +9,7 @@ Source release/branch: [{{release}}](https://github.com/{{repository}}/tree/{{re
 
 {{if hasVariants}}Image variations:
 {{each variants}}
-- [{{this}}](variant-{{anchor this}})
+{{this}}(variant-{{anchor this}})
 {{/each}}
 
 {{/if}}
